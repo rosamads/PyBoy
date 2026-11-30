@@ -116,7 +116,8 @@ Install RGBDS. The following builds it from its official source repository:
 
 ```bash
 sudo apt install -y byacc flex pkg-config libpng-dev
-
+```
+```
 git clone https://github.com/gbdev/rgbds.git
 cd rgbds
 make
