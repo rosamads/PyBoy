@@ -1620,10 +1620,18 @@ class PyBoy:
             for s in range(constants.SPRITES):
                 sprite = Sprite(self.mb, s)
                 for t in sprite.tiles:
-                    if t.tile_identifier == i and (not on_screen or (on_screen and sprite.on_screen)):
+                    if t.tile_identifier == i and self._sprite_passes_on_screen_filter(sprite, on_screen):
                         match.append(s)
             matches.append(match)
         return matches
+
+    @staticmethod
+    def _sprite_passes_on_screen_filter(sprite, on_screen):
+        """
+        Returns True if the sprite should be included: either on-screen filtering is disabled, or the sprite is on
+        screen.
+        """
+        return not on_screen or sprite.on_screen
 
     def get_tile(self, identifier):
         """
